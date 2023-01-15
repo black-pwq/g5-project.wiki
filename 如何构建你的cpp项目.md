@@ -16,10 +16,11 @@
 
 - Q: 既然/src下的结构无法影响visual studio中项目的结构，我该如何调整vs中的项目结构
 
-  - A: 这需要编辑最外层（根目录下）的CMakeLists.txt文件，例如：
+  - A: 对生成的target调整文件夹属性，例如：
 ```cmake
-add_subdirectory(./src/in_which_folder_your_project_locate)
 set_target_properties(your_project_name PROPERTIES FOLDER in_which_folder_you_want_to_place)
+// e.g. place target main in folder main
+// set_target_properties(main PROPERTIES FOLDER "main")
 ```
 将会进入`./src/in_which_folder_your_project_locate`目录下寻找那个目录下的CMakeLists.txt文件并执行编译等操作。
 `set_target_properties(your_project_name PROPERTIES FOLDER in_which_folder_you_want_to_place)`将会把你的项目放置在你规定的文件夹下，此时的文件夹才会显示在visual studio中的项目中。
